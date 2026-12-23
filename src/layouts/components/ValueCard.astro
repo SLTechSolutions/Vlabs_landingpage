@@ -9,7 +9,7 @@ interface Props {
 const { logo, title, list = [] } = Astro.props;
 ---
 
-<article class="h-full rounded-2xl border border-border bg-light p-6">
+<article class="value-cell">
   <ImageMod
     src={logo}
     alt=""
@@ -17,10 +17,10 @@ const { logo, title, list = [] } = Astro.props;
     height={40}
     class="mb-5 size-10 theme-icon"
   />
-  <h3 class="mb-4 text-xl">{title}</h3>
+  <h3 class="mb-4">{title}</h3>
   {
     list.length > 0 && (
-      <ul class="list-disc space-y-3 pl-5 text-sm marker:text-primary">
+      <ul class="space-y-3">
         {list.map((item) => (
           <li>{item}</li>
         ))}

@@ -46,6 +46,15 @@ const en = {
     story: "Image accompanying the VLABS project story",
   },
 
+  explorer: {
+    title: "What happens to current when resistance changes?",
+    prompt: "Make a prediction, then move the slider.",
+    resistance: "Resistance",
+    current: "Current",
+    chart: "Curve of current against resistance: current falls as resistance rises.",
+    note: "Ohm's law for a complete circuit: I\u00a0=\u00a0E\u00a0/\u00a0(R\u00a0+\u00a0r), with E\u00a0=\u00a09\u00a0V and r\u00a0=\u00a00.5\u00a0Ω.",
+  },
+
   screenshots: {
     circuit: {
       alt: "Vietnamese-language VLABS Ohm's law demo with a 3D circuit, guided steps, prediction questions and formulas",
@@ -307,6 +316,15 @@ const vi: typeof en = {
     about: "Hình ảnh đi kèm phần giới thiệu dự án VLABS",
     caseStudy: "Hình minh họa cho tình huống dạy học và thực hành được đề xuất",
     story: "Hình ảnh đi kèm câu chuyện dự án VLABS",
+  },
+
+  explorer: {
+    title: "Cường độ dòng điện thay đổi thế nào khi điện trở thay đổi?",
+    prompt: "Hãy đưa ra dự đoán, rồi kéo thanh trượt.",
+    resistance: "Điện trở",
+    current: "Cường độ dòng điện",
+    chart: "Đường cong cường độ dòng điện theo điện trở: điện trở càng lớn, cường độ dòng điện càng giảm.",
+    note: "Định luật Ohm cho toàn mạch: I\u00a0=\u00a0E\u00a0/\u00a0(R\u00a0+\u00a0r), với E\u00a0=\u00a09\u00a0V và r\u00a0=\u00a00,5\u00a0Ω.",
   },
 
   screenshots: {

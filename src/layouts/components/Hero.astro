@@ -1,0 +1,71 @@
+---
+import ImageMod from "./ImageMod.astro";
+import ScreenshotLightbox from "./ScreenshotLightbox.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+import { localizeHref, type Locale } from "@/lib/i18n";
+import { getScreenshotCopy } from "@/lib/messages";
+import type { Homepage } from "@/types";
+
+interface Props {
+  locale: Locale;
+  banner: Homepage["banner"];
+  /** Used when the image is not one of the described product screenshots. */
+  fallbackAlt: string;
+}
+const { locale, banner, fallbackAlt } = Astro.props;
+const screen = getScreenshotCopy(banner.image, locale);
+const { button_primary: primary, button_secondary: secondary } = banner;
+---
+
+<section>
+  <div class="hero-band on-navy">
+    <div class="container">
+      <h1 class="hasHighlight" set:html={markdownify(banner.title)} />
+      <div class="hero-lead">
+        <p class="hero-description">{banner.content}</p>
+        <div class="hero-actions">
+          {
+            primary.enable && (
+              <a
+                class="btn btn-primary"
+                href={localizeHref(primary.link, locale)}
+              >
+                {primary.label}
+              </a>
+            )
+          }
+          {
+            secondary.enable && (
+              <a
+                class="btn btn-outline"
+                href={localizeHref(secondary.link, locale)}
+              >
+                {secondary.label}
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container hero-stage">
+    <figure class="hero-figure product-figure">
+      <ScreenshotLightbox locale={locale} caption={screen?.caption}>
+        <ImageMod
+          src={banner.image}
+          alt={screen?.alt ?? fallbackAlt}
+          width={screen ? 1440 : 560}
+          height={screen ? 960 : 420}
+          loading="eager"
+          fetchpriority="high"
+          class={screen ? "product-screenshot" : "w-full"}
+        />
+      </ScreenshotLightbox>
+      {
+        screen && (
+          <figcaption class="screenshot-caption">{screen.caption}</figcaption>
+        )
+      }
+    </figure>
+  </div>
+</section>

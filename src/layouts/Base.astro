@@ -9,6 +9,10 @@ import { buildSiteSchema, serializeJsonLd } from "@/lib/seo";
 import Footer from "@/partials/Footer.astro";
 import Header from "@/partials/Header.astro";
 import "@/styles/main.css";
+import latin400 from "@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2?url";
+import latin600 from "@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-600-normal.woff2?url";
+import vietnamese400 from "@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2?url";
+import vietnamese600 from "@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-600-normal.woff2?url";
 import { Font, type CssVariable } from "astro:assets";
 import {
   GoogleTagmanager,
@@ -80,6 +84,10 @@ const siteSchema = buildSiteSchema(
   config.site.logo,
   copy.meta.description,
 );
+const fontPreloads =
+  locale === "vi"
+    ? [latin400, latin600, vietnamese400, vietnamese600]
+    : [latin400, latin600];
 type FontKey = Exclude<keyof typeof theme.fonts.font_family, `${string}_type`>;
 const systemFamilies = new Set(
   ((theme.fonts as { system_families?: string[] }).system_families ?? []).map(
@@ -183,6 +191,11 @@ const fontEntries = Object.keys(theme.fonts.font_family).filter(
       config.google_tag_manager.enable && (
         <GoogleTagmanager id={config.google_tag_manager.gtm_id} />
       )
+    }
+    {
+      fontPreloads.map((href) => (
+        <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+      ))
     }
     {
       fontEntries.map((key) => (

@@ -11,14 +11,14 @@ const { data } = await getListPage("businessNeedsSection", "business-needs", loc
 
 {
   data.enable && (
-    <section class="section">
-      <div class="container max-w-5xl section-container">
-        <div class="section-intro centralize">
+    <section class="section on-navy">
+      <div class="container section-container">
+        <div class="section-intro">
           <h2 class="title hasHighlight" set:html={markdownify(data.title)} />
         </div>
-        <ol>
+        <ol class="lesson-steps">
           {data.items.map((item) => (
-            <li>
+            <li class="lesson-item">
               <StepCard {...item} />
             </li>
           ))}

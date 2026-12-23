@@ -20,12 +20,12 @@
   },
   "fonts": {
     "font_family": {
-      "primary": "Times+New+Roman:wght@400;500;600",
-      "primary_type": "serif",
-      "secondary": "Times+New+Roman:wght@600;700",
-      "secondary_type": "serif"
+      "primary": "Be+Vietnam+Pro:wght@400;600",
+      "primary_type": "sans-serif",
+      "secondary": "Be+Vietnam+Pro:wght@600",
+      "secondary_type": "sans-serif"
     },
-    "system_families": ["Times New Roman"],
+    "system_families": ["Be Vietnam Pro"],
     "font_size": {
       "base": "16",
       "scale": "1.25"

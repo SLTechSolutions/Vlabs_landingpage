@@ -4,7 +4,9 @@ import { fileURLToPath } from "node:url";
 import { verifySeoRuntime } from "./check-seo-runtime.mjs";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
-const buildRoot = path.join(projectRoot, "dist");
+const distRoot = path.join(projectRoot, "dist");
+// The Node adapter serves public files from here, so site URLs resolve to it.
+const buildRoot = path.join(distRoot, "client");
 const config = JSON.parse(
   await readFile(path.join(projectRoot, "src/config/config.json"), "utf8"),
 );
@@ -910,7 +912,7 @@ async function checkReference(value, sourceFile, pageUrl) {
 
 let files;
 try {
-  files = await filesIn(buildRoot);
+  files = await filesIn(distRoot);
 } catch {
   console.error(
     "No static build found. Run pnpm build before checking the site.",
@@ -922,7 +924,7 @@ const expectedRoutes = new Set(
   englishRoutes.flatMap((route) => [route, localeRoute(route, "vi")]),
 );
 for (const filename of pages) {
-  const relative = path.relative(buildRoot, filename).replaceAll("\\", "/").replace(/^client\//, "");
+  const relative = path.relative(distRoot, filename).replaceAll("\\", "/").replace(/^client\//, "");
   if (/^\/(?:vi\/)?(?:about|careers|case-study)(?:\/|$)/.test(routeForRelative(relative)))
     failures.add(`${relative}: withdrawn section must not be emitted as static HTML.`);
 }
@@ -940,8 +942,8 @@ for (const filename of await filesIn(path.join(projectRoot, "src"))) {
     failures.add(`${path.relative(projectRoot, filename)}: untracked dateModified claim is forbidden.`);
 }
 try {
-  const clientSitemap = path.join(buildRoot, "client", "sitemap-0.xml");
-  const sitemapFile = files.includes(clientSitemap) ? clientSitemap : path.join(buildRoot, "sitemap-0.xml");
+  const clientSitemap = path.join(distRoot, "client", "sitemap-0.xml");
+  const sitemapFile = files.includes(clientSitemap) ? clientSitemap : path.join(distRoot, "sitemap-0.xml");
   const sitemap = await readFile(sitemapFile, "utf8");
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => decodeHtml(match[1]));
   const seen = new Set(urls);
@@ -952,7 +954,7 @@ try {
 }
 
 if (!pages.length) {
-  const serverEntry = path.join(buildRoot, "server", "entry.mjs");
+  const serverEntry = path.join(distRoot, "server", "entry.mjs");
   const hasServerEntry = await access(serverEntry)
     .then(() => true)
     .catch(() => false);
@@ -972,7 +974,7 @@ if (!pages.length) {
   }
 
   for (const filename of files.filter((file) => file.endsWith(".css"))) {
-    const relative = path.relative(buildRoot, filename);
+    const relative = path.relative(distRoot, filename);
     const cssUrl = new URL(`/${relative}`, site);
     const css = await readFile(filename, "utf8");
     for (const match of css.matchAll(/url\(\s*["']?([^"'\s)]+)["']?\s*\)/g)) {
@@ -1023,7 +1025,7 @@ if (pages.length !== expectedRoutes.size)
 const builtPages = new Map();
 
 for (const filename of pages) {
-  const relative = path.relative(buildRoot, filename);
+  const relative = path.relative(distRoot, filename);
   // /404 resolves to English 404.html, never /404.html as the canonical URL.
   const route = routeForRelative(relative);
   const pageUrl = new URL(route, site);
@@ -1182,7 +1184,7 @@ for (const [collection, slug] of [
 }
 
 for (const filename of files.filter((file) => file.endsWith(".css"))) {
-  const relative = path.relative(buildRoot, filename);
+  const relative = path.relative(distRoot, filename);
   const cssUrl = new URL(`/${relative}`, site);
   const css = await readFile(filename, "utf8");
   for (const match of css.matchAll(/url\(\s*["']?([^"'\s)]+)["']?\s*\)/g)) {

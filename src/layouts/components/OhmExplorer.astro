@@ -1,0 +1,139 @@
+---
+import type { Locale } from "@/lib/i18n";
+import { getMessages } from "@/lib/messages";
+import { chart, formatReading, point, resistance } from "@/lib/ohm";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = getMessages(locale).explorer;
+const start = resistance.initial;
+const reading = formatReading(start, locale);
+const dot = point(start);
+const curve = Array.from(
+  { length: (resistance.max - resistance.min) / 2 + 1 },
+  (_, index) => {
+    const { x, y } = point(resistance.min + index * 2);
+    return `${index ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+  },
+).join("");
+---
+
+<div class="explorer" data-ohm-explorer data-locale={locale}>
+  <h3>{copy.title}</h3>
+  <p class="mt-2">{copy.prompt}</p>
+  <dl class="explorer-readout">
+    <div>
+      <dt>{copy.resistance}</dt>
+      <dd data-ohm-resistance>{reading.resistance}</dd>
+    </div>
+    <div>
+      <dt>{copy.current}</dt>
+      <dd data-ohm-current>{reading.current}</dd>
+    </div>
+  </dl>
+  <svg
+    class="explorer-plot"
+    viewBox={`0 0 ${chart.width} ${chart.height}`}
+    role="img"
+    aria-label={copy.chart}
+  >
+    {
+      [0, 0.2, 0.4].map((amps) => {
+        const y = chart.y(amps);
+        return (
+          <>
+            <line
+              class="explorer-grid"
+              x1="0"
+              x2={chart.width}
+              y1={y}
+              y2={y}
+            />
+            {amps > 0 && (
+              <text x={chart.width} y={y - 7} text-anchor="end">
+                {`${amps * 1000} mA`}
+              </text>
+            )}
+          </>
+        );
+      })
+    }
+    {
+      [50, 100, 150, 200].map((ohms) => (
+        <text
+          x={chart.x(ohms)}
+          y={chart.height - 4}
+          text-anchor={ohms === resistance.max ? "end" : "middle"}
+        >{`${ohms} Ω`}</text>
+      ))
+    }
+    <line
+      class="explorer-guide"
+      data-ohm-guide
+      x1={dot.x}
+      x2={dot.x}
+      y1={dot.y}
+      y2={chart.y(0)}></line>
+    <path class="explorer-curve" d={curve}></path>
+    <circle
+      class="explorer-point"
+      data-ohm-point
+      cx={dot.x}
+      cy={dot.y}
+      r="8"></circle>
+  </svg>
+  <input
+    class="explorer-slider"
+    type="range"
+    min={resistance.min}
+    max={resistance.max}
+    step={resistance.step}
+    value={start}
+    aria-label={copy.resistance}
+    aria-valuetext={`${reading.resistance}, ${copy.current} ${reading.current}`}
+    data-ohm-slider
+    data-current-label={copy.current}
+    autocomplete="off"
+    disabled
+  />
+  <p class="form-help mt-2">{copy.note}</p>
+</div>
+
+<script>
+  import { formatReading, point } from "@/lib/ohm";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-ohm-explorer]")
+    .forEach((root) => {
+      const slider = root.querySelector<HTMLInputElement>("[data-ohm-slider]");
+      const resistance = root.querySelector("[data-ohm-resistance]");
+      const current = root.querySelector("[data-ohm-current]");
+      const dot = root.querySelector("[data-ohm-point]");
+      const guide = root.querySelector("[data-ohm-guide]");
+      if (!slider || !resistance || !current || !dot || !guide) return;
+      const locale = root.dataset.locale === "vi" ? "vi" : "en";
+
+      const update = () => {
+        const ohms = Number(slider.value);
+        const reading = formatReading(ohms, locale);
+        const { x, y } = point(ohms);
+        resistance.textContent = reading.resistance;
+        current.textContent = reading.current;
+        dot.setAttribute("cx", String(x));
+        dot.setAttribute("cy", String(y));
+        guide.setAttribute("x1", String(x));
+        guide.setAttribute("x2", String(x));
+        guide.setAttribute("y1", String(y));
+        slider.setAttribute(
+          "aria-valuetext",
+          `${reading.resistance}, ${slider.dataset.currentLabel} ${reading.current}`,
+        );
+      };
+
+      slider.addEventListener("input", update);
+      slider.disabled = false;
+      update();
+    });
+</script>

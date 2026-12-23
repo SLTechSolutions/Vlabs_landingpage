@@ -62,44 +62,35 @@ our_features:
   title: "Một hành trình học tập <strong>liền mạch hơn</strong>"
   content: "VLABS kết hợp mô phỏng tương tác với hệ thống quản lý học tập thông minh, giúp kết nối hoạt động trước, trong và sau giờ học. Học sinh hiểu mình đang học gì; giáo viên nhìn rõ hơn tiến độ và nhu cầu hỗ trợ của lớp."
   items:
-    - logo: "/images/features-menu-icon.svg"
-      title: "Khám phá qua mô phỏng"
+    - title: "Khám phá qua mô phỏng"
       content: "Học sinh có thể quan sát, tương tác và thử nghiệm với các mô hình 2D, 3D. Những kiến thức vốn khó hình dung trở nên trực quan, gần gũi và dễ tiếp cận hơn."
 
-    - logo: "/images/features-menu-icon.svg"
-      title: "Học bằng câu hỏi"
+    - title: "Học bằng câu hỏi"
       content: "Mỗi hoạt động bắt đầu bằng một điều đáng để tò mò. Học sinh dự đoán, thay đổi điều kiện và tự mình quan sát kết quả thay vì chỉ tiếp nhận một lời giải có sẵn."
 
-    - logo: "/images/features-menu-icon.svg"
-      title: "Kết nối trước, trong và sau giờ học"
+    - title: "Kết nối trước, trong và sau giờ học"
       content: "Giáo viên có thể giao hoạt động chuẩn bị, tổ chức khám phá trên lớp và tiếp tục củng cố sau bài học trong cùng một hành trình rõ ràng."
 
-    - logo: "/images/features-menu-icon.svg"
-      title: "Giúp học sinh hiểu mình đang tiến bộ"
+    - title: "Giúp học sinh hiểu mình đang tiến bộ"
       content: "Học sinh có thể theo dõi nhiệm vụ, kết quả và những nội dung cần dành thêm thời gian, từ đó chủ động hơn trong quá trình học."
 
-    - logo: "/images/features-menu-icon.svg"
-      title: "Giảm bớt công việc lặp lại"
+    - title: "Giảm bớt công việc lặp lại"
       content: "VLABS hỗ trợ giáo viên tổ chức nội dung, giao nhiệm vụ và theo dõi tiến độ, để thầy cô dành thêm thời gian cho việc giảng giải, lắng nghe và hỗ trợ người học."
 
-    - logo: "/images/features-menu-icon.svg"
-      title: "Nhận biết nơi học sinh cần hỗ trợ"
+    - title: "Nhận biết nơi học sinh cần hỗ trợ"
       content: "Thông tin học tập được trình bày rõ ràng để giáo viên sớm nhận ra những nội dung học sinh còn gặp khó khăn và lựa chọn cách hỗ trợ phù hợp."
 
 growth_process:
   enable: true
   title: "Bắt đầu từ <strong>lớp học của bạn</strong>"
   items:
-    - logo: "/images/value-proposition/values-icon-2.svg"
-      title: "1. Chia sẻ câu hỏi từ lớp học"
+    - title: "1. Chia sẻ câu hỏi từ lớp học"
       content: "Hãy cho chúng tôi biết môn học, nhóm học sinh và điều các em đang tò mò hoặc còn gặp khó khăn. Một câu hỏi thật từ lớp học là điểm bắt đầu ý nghĩa nhất."
 
-    - logo: "/images/value-proposition/values-icon-2.svg"
-      title: "2. Cùng trải nghiệm bản demo"
+    - title: "2. Cùng trải nghiệm bản demo"
       content: "Chúng ta sẽ cùng xem các mô phỏng và chức năng hỗ trợ dạy học phù hợp với nhu cầu của giáo viên, học sinh và chương trình học."
 
-    - logo: "/images/value-proposition/values-icon-2.svg"
-      title: "3. Xây dựng một thử nghiệm phù hợp"
+    - title: "3. Xây dựng một thử nghiệm phù hợp"
       content: "Cùng thống nhất mục tiêu, điều kiện lớp học, thiết bị, hỗ trợ giáo viên và cách đánh giá để bắt đầu bằng một hoạt động vừa sức, rõ ràng và có ý nghĩa."
 
 lead_generation:

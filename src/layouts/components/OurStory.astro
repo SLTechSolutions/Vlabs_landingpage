@@ -18,8 +18,8 @@ const screen = getScreenshotCopy(data.ceo.image, locale);
 {
   data.enable && (
     <section class="section bg-light">
-      <div class="container grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-        <figure class="product-figure">
+      <div class="container grid items-start gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
+        <figure class="product-figure split-sticky">
           <ScreenshotLightbox locale={locale} caption={screen?.caption}>
             <ImageMod
               src={data.ceo.image}
@@ -46,7 +46,7 @@ const screen = getScreenshotCopy(data.ceo.image, locale);
           {data.letter_points.length > 0 && (
             <div class="mt-7">
               {data.letter_points_title && (
-                <h3 class="mb-4 text-xl">{data.letter_points_title}</h3>
+                <h3 class="mb-4">{data.letter_points_title}</h3>
               )}
               <ul class="list-disc space-y-3 pl-5 marker:text-primary">
                 {data.letter_points.map((point) => (

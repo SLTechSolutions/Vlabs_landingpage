@@ -10,15 +10,15 @@ const { data } = await getListPage("ctaSection", "call-to-action", locale);
 
 {
   data.enable && (
-    <section class="section-sm">
+    <section class="section pt-0">
       <div class="container">
-        <div class="cta-panel">
+        <div class="cta-panel on-navy">
           <div class="max-w-2xl">
             <h2 class="mb-5 hasHighlight" set:html={markdownify(data.title)} />
             <p>{data.description}</p>
           </div>
           {data.button.enable && (
-            <a href={localizeHref(data.button.link, locale)} class="btn btn-primary">
+            <a href={localizeHref(data.button.link, locale)} class="btn btn-primary shrink-0">
               {data.button.label}
             </a>
           )}

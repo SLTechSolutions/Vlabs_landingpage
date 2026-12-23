@@ -62,44 +62,35 @@ our_features:
   title: "A more connected <strong>learning journey</strong>"
   content: "VLABS combines interactive simulations with an intelligent learning management system, connecting learning before, during, and after each lesson. Students understand what they are learning, while teachers gain a clearer view of progress and where support may be needed."
   items:
-    - logo: "/images/features-menu-icon.svg"
-      title: "Explore through simulation"
+    - title: "Explore through simulation"
       content: "Students can observe, interact with, and experiment using 2D and 3D models. Concepts that once felt abstract can become more visual, approachable, and easier to understand."
 
-    - logo: "/images/features-menu-icon.svg"
-      title: "Learn through questions"
+    - title: "Learn through questions"
       content: "Every activity begins with something worth wondering about. Students make predictions, change conditions, and observe the outcome for themselves instead of simply receiving a ready-made answer."
 
-    - logo: "/images/features-menu-icon.svg"
-      title: "Connect learning before, during, and after class"
+    - title: "Connect learning before, during, and after class"
       content: "Teachers can assign preparation activities, guide exploration during class, and continue reinforcing understanding afterward within one clear and connected journey."
 
-    - logo: "/images/features-menu-icon.svg"
-      title: "Help students recognise their progress"
+    - title: "Help students recognise their progress"
       content: "Students can follow their activities, review their results, and identify the areas that need more attention, helping them take a more active role in their own learning."
 
-    - logo: "/images/features-menu-icon.svg"
-      title: "Reduce repetitive work"
+    - title: "Reduce repetitive work"
       content: "VLABS supports teachers in organising content, assigning activities, and following progress, giving them more time to explain, listen, and support their students."
 
-    - logo: "/images/features-menu-icon.svg"
-      title: "Notice where support is needed"
+    - title: "Notice where support is needed"
       content: "Learning information is presented clearly so that teachers can identify difficulties sooner and choose the most appropriate way to support each learner."
 
 growth_process:
   enable: true
   title: "Begin with <strong>the classroom you know</strong>"
   items:
-    - logo: "/images/value-proposition/values-icon-2.svg"
-      title: "1. Share a question from your classroom"
+    - title: "1. Share a question from your classroom"
       content: "Tell us about the subject you teach, your students, and the ideas they are curious about or finding difficult. A real question from the classroom is the most meaningful place to begin."
 
-    - logo: "/images/value-proposition/values-icon-2.svg"
-      title: "2. Explore the demo together"
+    - title: "2. Explore the demo together"
       content: "We will look at simulations and teaching support features that reflect the needs of your teachers, students, and learning programme."
 
-    - logo: "/images/value-proposition/values-icon-2.svg"
-      title: "3. Design a pilot that fits"
+    - title: "3. Design a pilot that fits"
       content: "Together, we will define the learning goals, classroom conditions, available devices, teacher support, and evaluation approach needed to begin with a focused and meaningful activity."
 
 lead_generation:

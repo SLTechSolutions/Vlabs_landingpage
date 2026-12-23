@@ -1,6 +1,6 @@
 .section {
   position: relative;
-  padding-block: clamp(3.5rem, 6vw, 5rem);
+  padding-block: clamp(3.5rem, 7.5vw, 6.5rem);
 }
 
 .section-ph {
@@ -15,7 +15,7 @@
 .section-container {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: clamp(2rem, 4vw, 3.25rem);
 }
 
 .section-intro .title {
@@ -24,25 +24,34 @@
 }
 
 .section-intro .subtitle {
-  max-width: 64ch;
-  font-size: 1.125rem;
+  max-width: 62ch;
+  font-size: 1.0625rem;
 }
 
-.section-intro.centralize {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+/* Heading column beside its content on wide screens, stacked below. */
+.split {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4.5rem);
 }
 
 .hasHighlight strong {
-  color: var(--color-primary);
+  color: var(--color-accent);
+}
+
+.hero-band {
+  padding-top: clamp(2.5rem, 5.5vw, 4.75rem);
+  padding-bottom: clamp(8rem, 27vw, 23rem);
+}
+
+.hero-lead {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.5rem;
 }
 
 .hero-description {
-  max-width: 45ch;
-  margin-top: 1.5rem;
-  font-size: 1.125rem;
+  max-width: 60ch;
+  font-size: 1.0625rem;
   line-height: 1.65;
 }
 
@@ -50,7 +59,32 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2rem;
+}
+
+/* The product view overlaps the band's lower edge. */
+.hero-stage {
+  margin-top: calc(-1 * clamp(5.5rem, 24vw, 20rem));
+}
+
+.hero-figure {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.hero-figure .product-screenshot {
+  box-shadow: 0 24px 60px -20px rgb(9 25 50 / 45%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-figure {
+    animation: hero-rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @keyframes hero-rise {
+    from {
+      transform: translateY(2.5rem);
+    }
+  }
 }
 
 /* Soft, theme-aware outline for product screenshot cards: a lighter line
@@ -59,20 +93,8 @@
   --color-border-soft: color-mix(in srgb, var(--color-border) 70%, transparent);
 }
 
-.hero-visual {
-  border: 1px solid var(--color-border-soft);
-  border-radius: 16px;
-  background: var(--color-light);
-  padding: clamp(1rem, 2vw, 2rem);
-  box-shadow: 0 1px 3px rgb(15 23 42 / 6%);
-}
-
 .product-figure {
   min-width: 0;
-}
-
-.hero-visual.product-figure {
-  padding: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 
 .product-screenshot {
@@ -85,10 +107,12 @@
   object-fit: contain;
 }
 
-/* Cards that frame screenshots in split feature rows. */
-.screenshot-card-frame {
+/* Framed illustration on the retained case-study layout. */
+.hero-visual {
   border: 1px solid var(--color-border-soft);
-  box-shadow: 0 1px 3px rgb(15 23 42 / 5%);
+  border-radius: 16px;
+  background: var(--color-light);
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 
 .screenshot-caption {
@@ -225,34 +249,52 @@
 }
 
 .accordion {
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background: var(--color-body);
-}
-
-.accordion-header {
-  padding: 1.1rem 1.4rem;
-  color: var(--color-heading);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.accordion-header::marker {
-  color: var(--color-primary);
-}
-
-.accordion-header:hover,
-.accordion[open] > .accordion-header {
-  border-radius: 16px 16px 0 0;
-  background: var(--color-light);
-}
-
-.accordion[open] > .accordion-header {
   border-bottom: 1px solid var(--color-border);
 }
 
+.accordion:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  color: var(--color-heading);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.accordion-header::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-header::after {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex-shrink: 0;
+  margin-right: 0.35rem;
+  border-right: 2px solid var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  content: "";
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 160ms;
+}
+
+.accordion[open] > .accordion-header::after {
+  transform: translateY(25%) rotate(225deg);
+}
+
+.accordion-header:hover {
+  color: var(--color-accent);
+}
+
 .accordion-content {
-  padding: 1.25rem 1.4rem;
+  max-width: 68ch;
+  padding-bottom: 1.5rem;
 }
 
 .narrative > * + * {
@@ -264,6 +306,7 @@
 }
 
 .open-letter {
+  max-width: 44rem;
   margin-inline: auto;
 }
 
@@ -293,7 +336,7 @@
 }
 
 .open-letter-body {
-  line-height: 1.25;
+  line-height: 1.75;
 }
 
 .open-letter-body > p + p {
@@ -317,7 +360,6 @@
   font-size: 1rem;
   line-height: 1.6;
 }
-
 
 .open-letter-signoff {
     margin-top: 2rem;
@@ -354,10 +396,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2rem;
-  border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: var(--color-light);
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(1.75rem, 5vw, 4rem);
 }
 
 .enquiry-form {
@@ -426,67 +466,76 @@
 }
 
 .billing-selector {
-  margin-inline: auto;
   margin-bottom: 1rem;
 }
 
 .billing-options {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
+  gap: 0.25rem;
   margin-top: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-light);
+  padding: 0.25rem;
 }
 
 .billing-option {
+  position: relative;
   display: flex;
-  min-height: 3rem;
+  min-height: 2.75rem;
   align-items: center;
-  gap: 0.5rem;
-  border: 1px solid var(--form-border);
   border-radius: 8px;
-  background: var(--color-body);
-  padding: 0.75rem 1.25rem;
-  color: var(--color-heading);
+  padding: 0.5rem 1.25rem;
+  color: var(--color-text);
   font-weight: 600;
   cursor: pointer;
 }
 
 .billing-option:has(:checked) {
-  border-color: var(--color-primary);
-  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-body));
+  background: var(--btn-bg);
+  color: var(--btn-fg);
 }
 
+/* The label is the visible control; the radio stays focusable on top of it. */
 .billing-option input {
-  appearance: auto;
-  accent-color: var(--brand-primary);
-  width: 1rem;
-  height: 1rem;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 
-.billing-option:focus-within {
+@media (forced-colors: active) {
+  .billing-option:has(:checked) {
+    outline: 2px solid Highlight;
+  }
+}
+
+.billing-option:has(:focus-visible) {
   outline: 3px solid var(--focus-color);
   outline-offset: 3px;
 }
 
 .billing-note {
   min-height: 3rem;
-  max-width: 42rem;
-  margin: 0 auto 2rem;
+  max-width: 62ch;
+  margin-bottom: 2rem;
   color: var(--color-text-dark);
   font-size: 0.9375rem;
-  text-align: center;
 }
 
 .pricing-plan {
   border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: var(--color-light);
-  padding: 1.75rem;
+  background: var(--color-body);
+  padding: clamp(1.5rem, 2.4vw, 2rem);
 }
 
 .pricing-plan-featured {
-  border-color: var(--color-primary);
+  border-color: transparent;
+  background: var(--band-bg);
 }
 
 .plan-price {
@@ -496,7 +545,8 @@
 
 .plan-price strong {
   color: var(--color-heading);
-  font-size: clamp(2.2rem, 3.5vw, 2.6rem);
+  font-size: clamp(2.2rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.03em;
   line-height: 1.15;
 }
 
@@ -608,6 +658,10 @@
   line-height: 1.75;
 }
 
+.content-measure {
+  max-width: 48rem;
+}
+
 .content h2 {
   margin-top: 2rem;
   font-size: clamp(1.5rem, 2.2vw, 2rem);
@@ -714,6 +768,245 @@
   padding: 1rem;
 }
 
+/* Page header band used by the inner pages. */
+.page-header {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+/* Ruled list: rows separated by hairlines instead of boxed cards. */
+.ruled-item {
+  border-top: 1px solid var(--color-border);
+  padding-block: 1.5rem;
+}
+
+.capability-list {
+  display: grid;
+  column-gap: 2.5rem;
+}
+
+.capability-list li {
+  border-top: 1px solid var(--color-border);
+  padding-block: 1.1rem;
+  color: var(--color-heading);
+}
+
+/* One frame divided into cells; the 1px gap draws the inner rules. */
+.value-grid {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-border);
+}
+
+.value-cell {
+  background: var(--color-body);
+  padding: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.process-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.process-card {
+  border-radius: 16px;
+  background: var(--color-light);
+  padding: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+/* Lesson sequence: a vertical line on small screens, horizontal on wide ones. */
+.lesson-step {
+  position: relative;
+  margin-left: 0.5rem;
+  border-left: 2px solid var(--color-border);
+  padding: 0 0 2.25rem 1.75rem;
+}
+
+.lesson-steps > li:last-child .lesson-step {
+  padding-bottom: 0;
+}
+
+.lesson-step::before {
+  position: absolute;
+  top: 0.4rem;
+  left: calc(-0.5rem - 1px);
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--band-bg);
+  content: "";
+}
+
+.lesson-step-number {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1280px) {
+  .lesson-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  /* Shared rows start every description at the same height. */
+  .lesson-item,
+  .lesson-step {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .lesson-step {
+    margin-left: 0;
+    border-top: 2px solid var(--color-border);
+    border-left: 0;
+    padding: 1.75rem 1.75rem 0 0;
+  }
+
+  .lesson-step::before {
+    top: calc(-0.5rem - 1px);
+    left: 0;
+  }
+}
+
+/* Ohm's law explorer */
+.explorer {
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-light);
+  padding: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+
+.explorer-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 3rem;
+  margin-top: 1.5rem;
+}
+
+.explorer-readout dt {
+  color: var(--color-text-dark);
+  font-size: 0.9375rem;
+}
+
+.explorer-readout dd {
+  min-width: 6.5ch;
+  color: var(--color-heading);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.explorer-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  overflow: visible;
+}
+
+.explorer-plot text {
+  fill: var(--color-text-dark);
+  font-size: 13px;
+}
+
+.explorer-grid {
+  stroke: var(--color-border);
+}
+
+.explorer-curve {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.explorer-guide {
+  stroke: var(--color-text-dark);
+  stroke-dasharray: 3 4;
+}
+
+.explorer-point {
+  fill: var(--reading);
+  stroke: var(--color-light);
+  stroke-width: 2;
+}
+
+.explorer-slider {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin-top: 0.5rem;
+  background: transparent;
+  accent-color: var(--brand-primary);
+  cursor: pointer;
+}
+
+.explorer-slider:disabled {
+  cursor: default;
+}
+
+@media (max-width: 639px) {
+  .explorer-plot text {
+    font-size: 21px;
+  }
+
+  .explorer-point {
+    r: 11px;
+  }
+}
+
+@media (min-width: 640px) {
+  .capability-list,
+  .value-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .capability-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .value-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .process-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .process-list > li,
+  .process-card {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
+/* Keep the feature intro in view while its longer list scrolls. */
+@media (min-width: 1024px) and (min-height: 820px) {
+  .split-sticky {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+    align-self: start;
+  }
+}
+
 @media (min-width: 768px) {
   .open-letter {
     font-size: 1.125rem;
@@ -729,8 +1022,22 @@
 }
 
 @media (min-width: 1024px) {
-  .plan-description {
-    min-height: 5rem;
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .hero-lead {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 3rem;
+  }
+
+  /* Shared rows keep prices, buttons and lists level across the plans. */
+  .pricing-plan {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
   }
 
   .cta-panel {

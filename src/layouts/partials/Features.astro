@@ -1,24 +1,43 @@
 ---
 import FeatureCard from "@/layouts/components/FeatureCard.astro";
+import ImageMod from "@/layouts/components/ImageMod.astro";
+import ScreenshotLightbox from "@/layouts/components/ScreenshotLightbox.astro";
+import type { Locale } from "@/lib/i18n";
+import { getScreenshotCopy } from "@/lib/messages";
 import { markdownify } from "@/lib/utils/textConverter";
 import type { OurFeaturesSection } from "@/types";
 
 interface Props {
+  locale: Locale;
   our_features: OurFeaturesSection;
 }
-const { our_features } = Astro.props;
+const { locale, our_features } = Astro.props;
+const image = "/images/products/vlabs-projectile-lab.webp";
+const screen = getScreenshotCopy(image, locale)!;
 ---
 
 <section class="section bg-light">
-  <div class="container section-container">
-    <div class="section-intro centralize">
+  <div class="container split">
+    <div class="section-intro split-sticky">
       <h2
         class="title hasHighlight"
         set:html={markdownify(our_features.title)}
       />
       <p class="subtitle">{our_features.content}</p>
+      <figure class="product-figure mt-8">
+        <ScreenshotLightbox locale={locale} caption={screen.caption}>
+          <ImageMod
+            src={image}
+            alt={screen.alt}
+            width={1440}
+            height={960}
+            class="product-screenshot"
+          />
+        </ScreenshotLightbox>
+        <figcaption class="screenshot-caption">{screen.caption}</figcaption>
+      </figure>
     </div>
-    <div class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+    <div>
       {our_features.items.map((item) => <FeatureCard {...item} />)}
     </div>
   </div>

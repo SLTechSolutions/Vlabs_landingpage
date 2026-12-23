@@ -13,8 +13,10 @@ const { Content } = await render(page);
 <Base {...page.data} locale={locale}>
   <PageHeader title={title} subtitle={description} />
   <section class="section pt-0">
-    <article class="container max-w-3xl content">
-      <Content />
+    <article class="container">
+      <div class="content content-measure">
+        <Content />
+      </div>
     </article>
   </section>
 </Base>

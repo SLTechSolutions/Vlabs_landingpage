@@ -29,7 +29,7 @@ const { data } = pricing;
   <div class="container section-container">
     {
       isHome && (
-        <div class="section-intro centralize">
+        <div class="section-intro">
           <h2
             class="title hasHighlight"
             set:html={markdownify(title ?? data.page_header.title)}
@@ -40,7 +40,7 @@ const { data } = pricing;
     }
     <div>
       <fieldset class="billing-selector" data-billing-selector disabled>
-        <legend class="form-label text-center">{copy.billing}</legend>
+        <legend class="form-label">{copy.billing}</legend>
         <div class="billing-options">
           <label class="billing-option" for="billing-month">
             <input
@@ -74,7 +74,7 @@ const { data } = pricing;
         {copy.monthlyNote}
       </p>
       <noscript
-        ><p class="form-help mb-6 text-center">
+        ><p class="form-help mb-6">
           {copy.noScript}
         </p></noscript
       >
@@ -82,9 +82,9 @@ const { data } = pricing;
         {data.plans.map((plan) => <PricingCard {...plan} locale={locale} canonicalPlan={planById(canonicalPricing.data.plans, plan.plan_id)} />)}
       </div>
     </div>
-    <p class="text-sm text-text-dark">
-      {copy.availability}
-    </p>
-    <p class="form-help" data-fixed-rate>{copy.fixedRate}</p>
+    <div class="max-w-[90ch] space-y-3">
+      <p class="form-help">{copy.availability}</p>
+      <p class="form-help" data-fixed-rate>{copy.fixedRate}</p>
+    </div>
   </div>
 </section>

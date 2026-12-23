@@ -38,6 +38,9 @@ importers:
       '@digi4care/astro-google-tagmanager':
         specifier: ^2.1.0
         version: 2.1.0(astro@7.3.8(@astrojs/markdown-remark@7.3.2)(@types/node@26.0.1)(@vercel/functions@3.11.1(ws@8.21.0))(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))
+      '@fontsource/be-vietnam-pro':
+        specifier: ^5.3.1
+        version: 5.3.1
       astro:
         specifier: 7.3.8
         version: 7.3.8(@astrojs/markdown-remark@7.3.2)(@types/node@26.0.1)(@vercel/functions@3.11.1(ws@8.21.0))(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1)
@@ -646,6 +649,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource/be-vietnam-pro@5.3.1':
+    resolution: {integrity: sha512-IRgg84p2LEwImHh9JfPUdBPouFkanusHC5ADv9wabs3jhjwkOmCQuihK1SIksvgTcuP31fttcKV6ghbICE5uvw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -3818,6 +3824,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.1':
     optional: true
+
+  '@fontsource/be-vietnam-pro@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

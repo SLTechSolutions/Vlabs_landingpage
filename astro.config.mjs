@@ -26,8 +26,8 @@ function parseFontString(fontStr) {
   return { name: cleanName, weights };
 }
 
-// Families installed on the OS (not hosted by Google Fonts): they are
-// referenced from CSS only, so they must not be registered with a font provider.
+// Families installed on the OS or bundled from npm (see src/styles/main.css):
+// they are referenced from CSS only, so no font provider should fetch them.
 const systemFamilies = new Set(theme.fonts.system_families || []);
 
 // Build fonts configuration from theme.json

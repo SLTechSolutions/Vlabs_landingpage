@@ -81,6 +81,8 @@ pnpm check:site     # Check SSR output, assets, and GET-only SEO runtime behavio
 | `public/images/`        | Referenced website images and illustrations                  |
 | `scripts/`              | Theme generation and verification tools                      |
 
+The typeface is Be Vietnam Pro, bundled from `@fontsource/be-vietnam-pro` through `src/styles/main.css`, so builds do not fetch fonts. Add the `on-navy` class to a section to give everything inside it navy-band colours in both themes.
+
 Edit `src/config/theme.json`, not `src/styles/generated-theme.css`. The development watcher and build regenerate theme tokens automatically.
 
 ## Integrations and Deployment

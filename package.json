@@ -25,6 +25,7 @@
     "@astrojs/react": "6.0.6",
     "@astrojs/sitemap": "3.7.4",
     "@digi4care/astro-google-tagmanager": "^2.1.0",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
     "astro": "7.3.8",
     "marked": "^18.0.5",
     "react": "^19.2.7",

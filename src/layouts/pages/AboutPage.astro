@@ -54,7 +54,7 @@ const heroScreen = getScreenshotCopy(aboutData.page_header.image, locale);
   <OurStory locale={locale} />
   {
     aboutData.core_values.enable && (
-      <Features our_features={aboutData.core_values} />
+      <Features locale={locale} our_features={aboutData.core_values} />
     )
   }
   <Faq locale={locale} />

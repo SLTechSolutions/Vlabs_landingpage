@@ -21,13 +21,13 @@
 }
 
 .btn-primary {
-  background: var(--brand-primary);
-  color: #fff;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
 }
 
 .btn-primary:hover {
-  background: var(--brand-primary-hover);
-  color: #fff;
+  background: var(--btn-bg-hover);
+  color: var(--btn-fg);
 }
 
 .btn-outline {

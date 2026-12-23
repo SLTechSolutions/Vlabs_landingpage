@@ -126,12 +126,15 @@ const homepageCollection = defineCollection({
         }),
       ),
     }),
-    our_features: featureSectionSchema,
+    our_features: z.object({
+      ...sectionCopy,
+      items: z.array(z.object({ title: z.string(), content: z.string() })),
+    }),
     growth_process: z.object({
       enable: z.boolean(),
       title: z.string(),
       items: z.array(
-        z.object({ logo: z.string(), title: z.string(), content: z.string() }),
+        z.object({ title: z.string(), content: z.string() }),
       ),
     }),
     lead_generation: z.object({
