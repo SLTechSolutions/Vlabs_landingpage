@@ -39,18 +39,26 @@
 }
 
 .hero-band {
-  padding-top: clamp(2.5rem, 5.5vw, 4.75rem);
-  padding-bottom: clamp(8rem, 27vw, 23rem);
+  padding-block: clamp(2.5rem, 5.5vw, 4.5rem);
 }
 
-.hero-lead {
+.hero-layout {
   display: grid;
-  gap: 1.75rem;
-  margin-top: 1.5rem;
+  gap: clamp(2.25rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.125rem, 3.6vw, 3.5rem);
 }
 
 .hero-description {
-  max-width: 60ch;
+  max-width: 52ch;
+  margin-top: 1.25rem;
   font-size: 1.0625rem;
   line-height: 1.65;
 }
@@ -59,16 +67,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-}
-
-/* The product view overlaps the band's lower edge. */
-.hero-stage {
-  margin-top: calc(-1 * clamp(5.5rem, 24vw, 20rem));
+  margin-top: 1.75rem;
 }
 
 .hero-figure {
-  max-width: 72rem;
-  margin-inline: auto;
+  min-width: 0;
 }
 
 .hero-figure .product-screenshot {
@@ -791,30 +794,129 @@
   color: var(--color-heading);
 }
 
-/* One frame divided into cells; the 1px gap draws the inner rules. */
-.value-grid {
+/* Value props: a ruled list beside a real classroom photograph. */
+.value-layout,
+.process-layout {
   display: grid;
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background: var(--color-border);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.classroom-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.classroom-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.classroom-caption {
+  max-width: 56ch;
+  margin-top: 0.75rem;
+  color: var(--color-text-dark);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.value-list {
+  display: grid;
+  align-content: start;
 }
 
 .value-cell {
-  background: var(--color-body);
-  padding: clamp(1.5rem, 2.4vw, 2rem);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  border-top: 1px solid var(--color-border);
+  padding-block: 1.5rem;
+}
+
+.value-cell:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.value-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-top: 0.15rem;
+}
+
+.value-copy h3 {
+  font-size: 1.125rem;
+}
+
+.value-copy ul {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.value-copy li {
+  position: relative;
+  padding-left: 1rem;
+  color: var(--color-text-dark);
+  font-size: 0.95rem;
+}
+
+.value-copy li::before {
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 0.4rem;
+  height: 2px;
+  background: var(--color-accent);
+  content: "";
+}
+
+.process-intro .classroom-figure {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .process-list {
   display: grid;
-  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.process-card {
-  border-radius: 16px;
-  background: var(--color-light);
-  padding: clamp(1.5rem, 2.4vw, 2rem);
+.process-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.75rem;
+}
+
+.process-list > li:first-child .process-row {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.process-list > li:last-child .process-row {
+  padding-bottom: 0;
+}
+
+.process-number {
+  color: var(--color-accent);
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.process-copy h3 {
+  font-size: 1.25rem;
+}
+
+.process-copy p {
+  max-width: 62ch;
+  color: var(--color-text-dark);
 }
 
 /* Lesson sequence: a vertical line on small screens, horizontal on wide ones. */
@@ -966,8 +1068,7 @@
 }
 
 @media (min-width: 640px) {
-  .capability-list,
-  .value-grid {
+  .capability-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -976,25 +1077,15 @@
   .capability-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
 
-@media (min-width: 1280px) {
-  .value-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 768px) {
-  .process-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 4vw, 3.5rem);
   }
 
-  .process-list > li,
-  .process-card {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    row-gap: 0;
+  .value-layout,
+  .process-layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }
 
@@ -1024,12 +1115,6 @@
 @media (min-width: 1024px) {
   .split {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-
-  .hero-lead {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 3rem;
   }
 
   /* Shared rows keep prices, buttons and lists level across the plans. */

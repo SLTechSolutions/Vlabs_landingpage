@@ -2,11 +2,23 @@
 interface Props {
   title: string;
   content: string;
+  index?: number;
 }
-const { title, content } = Astro.props;
+const { title, content, index = 0 } = Astro.props;
+// Titles in the CMS carry their own "1." prefix; the row shows the number.
+const heading = title.replace(/^\s*\d+[.)]\s*/, "");
 ---
 
-<article class="process-card">
-  <h3 class="mb-3">{title}</h3>
-  <p>{content}</p>
+<article class="process-row ruled-item">
+  {
+    index > 0 && (
+      <span class="process-number" aria-hidden="true">
+        {String(index).padStart(2, "0")}
+      </span>
+    )
+  }
+  <div class="process-copy">
+    <h3 class="mb-2">{heading}</h3>
+    <p>{content}</p>
+  </div>
 </article>

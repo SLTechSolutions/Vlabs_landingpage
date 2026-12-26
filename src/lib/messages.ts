@@ -103,6 +103,17 @@ const en = {
     },
   },
 
+  classroom: {
+    chemistryAlt:
+      "A teacher pointing at a chemistry question on a classroom screen while students follow along",
+    chemistryCaption:
+      "A teacher walks through a chemistry question with her class. Stock photograph, not a VLABS customer.",
+    laptopAlt:
+      "Two students working on laptops at a desk while a teacher stands nearby",
+    laptopCaption:
+      "Students work through an activity on laptops while their teacher checks in. Stock photograph, not a VLABS customer.",
+  },
+
   contact: {
     team: "Let's Talk About Your Class",
     notice:
@@ -373,6 +384,17 @@ const vi: typeof en = {
       caption:
         "Tổng quan demo quản trị viên hiển thị phân bố vai trò người dùng, trạng thái bài giảng và biểu đồ hoạt động. Giao diện tiếng Việt; số liệu là dữ liệu mẫu, tên đã được che.",
     },
+  },
+
+  classroom: {
+    chemistryAlt:
+      "Giáo viên chỉ vào câu hỏi hóa học trên màn hình lớp học trong khi học sinh theo dõi",
+    chemistryCaption:
+      "Giáo viên cùng học sinh phân tích một câu hỏi hóa học. Ảnh minh họa, không phải khách hàng VLABS.",
+    laptopAlt:
+      "Hai học sinh làm việc trên máy tính xách tay tại bàn trong khi giáo viên đứng gần đó",
+    laptopCaption:
+      "Học sinh thực hiện hoạt động trên máy tính xách tay, giáo viên quan sát và hỗ trợ. Ảnh minh họa, không phải khách hàng VLABS.",
   },
 
   contact: {

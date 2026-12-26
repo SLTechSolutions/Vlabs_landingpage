@@ -17,38 +17,34 @@ const screen = getScreenshotCopy(banner.image, locale);
 const { button_primary: primary, button_secondary: secondary } = banner;
 ---
 
-<section>
-  <div class="hero-band on-navy">
-    <div class="container">
+<section class="hero-band on-navy">
+  <div class="container hero-layout">
+    <div class="hero-copy">
       <h1 class="hasHighlight" set:html={markdownify(banner.title)} />
-      <div class="hero-lead">
-        <p class="hero-description">{banner.content}</p>
-        <div class="hero-actions">
-          {
-            primary.enable && (
-              <a
-                class="btn btn-primary"
-                href={localizeHref(primary.link, locale)}
-              >
-                {primary.label}
-              </a>
-            )
-          }
-          {
-            secondary.enable && (
-              <a
-                class="btn btn-outline"
-                href={localizeHref(secondary.link, locale)}
-              >
-                {secondary.label}
-              </a>
-            )
-          }
-        </div>
+      <p class="hero-description">{banner.content}</p>
+      <div class="hero-actions">
+        {
+          primary.enable && (
+            <a
+              class="btn btn-primary"
+              href={localizeHref(primary.link, locale)}
+            >
+              {primary.label}
+            </a>
+          )
+        }
+        {
+          secondary.enable && (
+            <a
+              class="btn btn-outline"
+              href={localizeHref(secondary.link, locale)}
+            >
+              {secondary.label}
+            </a>
+          )
+        }
       </div>
     </div>
-  </div>
-  <div class="container hero-stage">
     <figure class="hero-figure product-figure">
       <ScreenshotLightbox locale={locale} caption={screen?.caption}>
         <ImageMod

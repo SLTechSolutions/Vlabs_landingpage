@@ -13,18 +13,20 @@ const { logo, title, list = [] } = Astro.props;
   <ImageMod
     src={logo}
     alt=""
-    width={40}
-    height={40}
-    class="mb-5 size-10 theme-icon"
+    width={36}
+    height={36}
+    class="value-icon theme-icon"
   />
-  <h3 class="mb-4">{title}</h3>
-  {
-    list.length > 0 && (
-      <ul class="space-y-3">
-        {list.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-    )
-  }
+  <div class="value-copy">
+    <h3 class="mb-2">{title}</h3>
+    {
+      list.length > 0 && (
+        <ul>
+          {list.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
 </article>

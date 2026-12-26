@@ -4,6 +4,7 @@ import BusinessNeeds from "@/layouts/components/BusinessNeeds.astro";
 import CallToAction from "@/layouts/components/CallToAction.astro";
 import Faq from "@/layouts/components/Faq.astro";
 import Hero from "@/layouts/components/Hero.astro";
+import ImageMod from "@/layouts/components/ImageMod.astro";
 import LeadGeneration from "@/layouts/components/LeadGeneration.astro";
 import OhmExplorer from "@/layouts/components/OhmExplorer.astro";
 import OurStory from "@/layouts/components/OurStory.astro";
@@ -74,10 +75,24 @@ const homepageData: Homepage = homepage.data;
             />
             <p class="subtitle">{homepageData.value_props.content}</p>
           </div>
-          <div class="value-grid">
-            {homepageData.value_props.items.map((item) => (
-              <ValueCard {...item} />
-            ))}
+          <div class="value-layout">
+            <figure class="classroom-figure">
+              <ImageMod
+                src="/images/classroom/chemistry-lesson.webp"
+                alt={copy.classroom.chemistryAlt}
+                width={1400}
+                height={933}
+                class="classroom-photo"
+              />
+              <figcaption class="classroom-caption">
+                {copy.classroom.chemistryCaption}
+              </figcaption>
+            </figure>
+            <div class="value-list">
+              {homepageData.value_props.items.map((item) => (
+                <ValueCard {...item} />
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -90,19 +105,33 @@ const homepageData: Homepage = homepage.data;
     homepageData.growth_process.enable && (
       <section class="section">
         <div class="container section-container">
-          <div class="section-intro">
-            <h2
-              class="title hasHighlight"
-              set:html={markdownify(homepageData.growth_process.title)}
-            />
+          <div class="process-layout">
+            <div class="section-intro process-intro">
+              <h2
+                class="title hasHighlight"
+                set:html={markdownify(homepageData.growth_process.title)}
+              />
+              <figure class="classroom-figure">
+                <ImageMod
+                  src="/images/classroom/laptop-lesson.webp"
+                  alt={copy.classroom.laptopAlt}
+                  width={1400}
+                  height={933}
+                  class="classroom-photo"
+                />
+                <figcaption class="classroom-caption">
+                  {copy.classroom.laptopCaption}
+                </figcaption>
+              </figure>
+            </div>
+            <ol class="process-list">
+              {homepageData.growth_process.items.map((item, index) => (
+                <li>
+                  <ProcessCard {...item} index={index + 1} />
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol class="process-list">
-            {homepageData.growth_process.items.map((item) => (
-              <li>
-                <ProcessCard {...item} />
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
     )
